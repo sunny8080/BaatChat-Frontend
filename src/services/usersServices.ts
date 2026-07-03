@@ -156,3 +156,29 @@ export const updateUserDetails = async (data: any): Promise<ApiResponse> => {
   }
   return response;
 };
+
+// todo add js docs
+export const registerNotification = async (data: any): Promise<ApiResponse> => {
+  let response = null;
+  try {
+    const res = await apiClient.post(USER_ROUTES.POST_REGISTER_NOTIFICATION, data);
+    response = res.data;
+  } catch (error: any) {
+    toast.error(error?.response?.data?.message || 'Something went wrong!');
+    response = error?.response?.data;
+  }
+  return response;
+};
+
+// todo add js docs
+export const unRegisterNotification = async (data: any): Promise<ApiResponse> => {
+  let response = null;
+  try {
+    const res = await apiClient.post(USER_ROUTES.POST_REMOVE_NOTIFICATION, data);
+    response = res.data;
+  } catch (error: any) {
+    toast.error(error?.response?.data?.message || 'Something went wrong!');
+    response = error?.response?.data;
+  }
+  return response;
+};

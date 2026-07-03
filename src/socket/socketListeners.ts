@@ -27,7 +27,7 @@ export const registerSocketListeners = () => {
   });
 
   socket.on('connect', () => {
-    console.log("User's socket connected");
+    // console.log("User's socket connected");
   });
 
   socket.on('disconnect', () => {

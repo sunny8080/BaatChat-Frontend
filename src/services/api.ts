@@ -72,7 +72,7 @@ export const AUTH_ROUTES = {
   POST_REGISTER_USER: '/auth/register-user',
   POST_VERIFY_EMAIL: '/auth/verify-email',
   POST_LOGIN: '/auth/login',
-  GET_LOGOUT: '/auth/logout',
+  POST_LOGOUT: '/auth/logout',
   GET_ACCESS_TOKEN: '/auth/get-access-token',
   POST_RESEND_VERIFICATION_OTP: '/auth/resend-verification-otp',
   POST_FORGOT_PASSWORD: '/auth/forgot-password',
@@ -97,6 +97,8 @@ export const USER_ROUTES = {
   PATCH_UPDATE_USER_DETAILS: '/users/update-user-details',
   GET_FETCH_RECEIVED_FRIEND_REQUESTS: '/users/fetch-received-friend-requests',
   GET_FETCH_FRIENDS: '/users/fetch-friends',
+  POST_REGISTER_NOTIFICATION: '/users/register-notification',
+  POST_REMOVE_NOTIFICATION: '/users/remove-notification',
 };
 
 /**

@@ -158,6 +158,7 @@ export const getCurrentUser = async (): Promise<ApiResponse> => {
     if (!isLimitError) {
       localStorage.removeItem('accessToken');
       localStorage.removeItem('userId');
+      localStorage.removeItem('notification_fid');
     }
     toast.error(error?.response?.data?.message || 'Something went wrong!');
     response = error?.response?.data;
@@ -170,13 +171,14 @@ export const getCurrentUser = async (): Promise<ApiResponse> => {
  *
  * @returns API response as {@link ApiResponse} containing the logout result.
  */
-export const logOutUser = async (): Promise<ApiResponse> => {
+export const logOutUser = async (data?: any): Promise<ApiResponse> => {
   let response = null;
   try {
-    const res = await apiClient.get(AUTH_ROUTES.GET_LOGOUT);
+    const res = await apiClient.post(AUTH_ROUTES.POST_LOGOUT, data);
     if (res.data && res.data.success) {
       localStorage.removeItem('accessToken');
       localStorage.removeItem('userId');
+      localStorage.removeItem('notification_fid');
     }
     response = res.data;
   } catch (error: any) {
@@ -200,6 +202,7 @@ export const changePassword = async (data: any): Promise<ApiResponse> => {
       // logout user
       localStorage.removeItem('accessToken');
       localStorage.removeItem('userId');
+      localStorage.removeItem('notification_fid');
     }
     response = res.data;
   } catch (error: any) {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ChatSidebar from '../components/ChatSidebar/ChatSidebar';
 import './Chat.scss';
 import Modal from '../components/Modal/Modal';
@@ -13,6 +13,8 @@ import ProfileSettings from '../components/ProfileSettings/ProfileSettings';
 import CallList from '../components/CallList/CallList';
 import FileList from '../components/FileList/FileList';
 import SEOTags from '../components/SEOTags/SEOTags';
+import { requestNotificationPermission } from '../firebase/firebase';
+import { useAuth } from '../context/AuthContext';
 
 export type ChatActiveTabs = 'ChatList' | 'Calls' | 'Files' | 'Friends' | 'Users' | 'Profile';
 
@@ -21,6 +23,20 @@ const Chat = () => {
   const [showLogoutModal, setShowLogOutModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showMobilePanel2, setShowMobilePanel2] = useState(false);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) return;
+
+    // check if user has provided notification permission or not
+    const timeout = setTimeout(async () => {
+      await requestNotificationPermission();
+    }, 3000);
+
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [user]);
 
   return (
     <div className="bc-Chat">

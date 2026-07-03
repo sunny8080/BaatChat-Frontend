@@ -14,7 +14,8 @@ const LogoutModal = ({ setShowLogOutModal }: Props) => {
 
   const handleLogout = async () => {
     setLoading(true);
-    const res = await logOutUser();
+    const fid = localStorage.getItem('notification_fid') ?? undefined;
+    const res = await logOutUser({ fid });
     if (res && res.success) {
       toast.success('Logout successfully!');
       socket.disconnect();
