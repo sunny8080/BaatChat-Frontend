@@ -337,5 +337,26 @@ export const triggerAnalyticsEvent = (
   targetIdOrEventName: string,
   params?: Record<string, unknown>,
 ) => {
+  if (typeof window.gtag !== 'function') return;
   window.gtag('event', targetIdOrEventName, params);
+};
+
+// Add Google tag script (gtag.js) - Should be First Script in head
+export const enableAnalytics = () => {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-JDQXR9J0VY';
+  document.head.appendChild(script);
+
+  script.onload = () => {
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = function (...args) {
+      window.dataLayer.push(args);
+    };
+
+    window.gtag('js', new Date());
+
+    window.gtag('config', 'G-JDQXR9J0VY');
+  };
 };

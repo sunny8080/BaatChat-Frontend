@@ -1,7 +1,11 @@
 declare global {
   interface Window {
     dataLayer: any[];
-    gtag: (command: string, targetIdOrEventName: string, params?: Record<string, unknown>) => void;
+    gtag: (
+      command: 'js' | 'config' | 'event' | 'consent' | string,
+      targetIdOrEventName: string | Date,
+      params?: Record<string, unknown>,
+    ) => void;
   }
 }
 

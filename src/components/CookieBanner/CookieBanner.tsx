@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { CookiesSetting } from '../../utils/constant';
 import Modal from '../Modal/Modal';
 import CookiesSettings from '../CookiesSettings/CookiesSettings';
-import { setCookie } from '../../utils/utils';
+import { enableAnalytics, setCookie } from '../../utils/utils';
 
 type Props = {
   setShowCookieBanner: React.Dispatch<React.SetStateAction<boolean>>;
@@ -39,6 +39,7 @@ const CookieBanner = ({ setShowCookieBanner }: Props) => {
   };
 
   const acceptAllCookies = () => {
+    enableAnalytics();
     setCookiePrefs({ essential: true, functional: true, analytics: true });
   };
 
@@ -47,6 +48,9 @@ const CookieBanner = ({ setShowCookieBanner }: Props) => {
   };
 
   const acceptCustomCookiesPref = (essential: boolean, functional: boolean, analytics: boolean) => {
+    if (analytics) {
+      enableAnalytics();
+    }
     setCookiePrefs({ essential, functional, analytics });
   };
 
