@@ -12,6 +12,12 @@ const CallList = () => {
           <h3 className="bc-panel-title">Calls</h3>
         </div>
       </div>
+
+      <div className="bc-file-list-content">
+        <p className="m-5" style={{ color: 'var(--muted-color)' }}>
+          Coming soon...
+        </p>
+      </div>
     </div>
   );
 };
