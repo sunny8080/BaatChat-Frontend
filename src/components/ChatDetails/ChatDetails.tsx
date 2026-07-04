@@ -117,7 +117,7 @@ const ChatDetails = ({ setShowMobilePanel2 }: Props) => {
         chatData?.activeMembers?.some((mem: UserInterface) => mem.id === user?.id) ?? false;
       setIsCurrentUserActiveMember(userActiveMember);
 
-      if (userActiveMember) {
+      if (userActiveMember && !chatData?.id?.includes('personal')) {
         socket.emit(CHAT_EVENTS.JOIN, { chatId: chatData?.id });
       }
     }

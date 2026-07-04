@@ -15,6 +15,8 @@ import FileList from '../components/FileList/FileList';
 import SEOTags from '../components/SEOTags/SEOTags';
 import { requestNotificationPermission } from '../firebase/firebase';
 import { useAuth } from '../context/AuthContext';
+import { useSearchParams } from 'react-router-dom';
+import { useChatListStore } from '../zustand/ChatListStore';
 
 export type ChatActiveTabs = 'ChatList' | 'Calls' | 'Files' | 'Friends' | 'Users' | 'Profile';
 
@@ -24,9 +26,19 @@ const Chat = () => {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showMobilePanel2, setShowMobilePanel2] = useState(false);
   const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setSelectedChatId = useChatListStore((state) => state.setSelectedChatId);
 
   useEffect(() => {
     if (!user) return;
+
+    const cid = searchParams.get('cid');
+    if (cid) {
+      const params = new URLSearchParams(searchParams);
+      params.delete('cid');
+      setSearchParams(params, { replace: true });
+      setSelectedChatId(cid);
+    }
 
     // check if user has provided notification permission or not
     const timeout = setTimeout(async () => {
@@ -36,7 +48,7 @@ const Chat = () => {
     return () => {
       clearTimeout(timeout);
     };
-  }, [user]);
+  }, [user, searchParams, setSelectedChatId, setSearchParams]);
 
   return (
     <div className="bc-Chat">

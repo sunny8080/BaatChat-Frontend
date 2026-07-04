@@ -2,13 +2,36 @@ import './App.css';
 import './global.scss';
 import AppRoutes from './AppRoutes';
 import CookieBanner from './components/CookieBanner/CookieBanner';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getCookiesPref } from './utils/utils';
+import { useNavigate } from 'react-router-dom';
 
 function App() {
   // we have to show cookies consent banner, if it is not provided or it was auto dismissed
   const cookiesPrefs = getCookiesPref();
   const [showCookieBanner, setShowCookieBanner] = useState<boolean>(!cookiesPrefs);
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // add event listener for when user clicks on notification
+    if (!('serviceWorker' in navigator)) return;
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type !== 'NOTIFICATION_CLICK') return;
+      const notification = event.data.notification;
+
+      if (notification.type === 'CHAT_MESSAGE') {
+        navigate(`/chat?cid=${notification.chatId}`);
+      }
+    };
+
+    navigator.serviceWorker.addEventListener('message', onMessage);
+
+    return () => {
+      navigator.serviceWorker.removeEventListener('message', onMessage);
+    };
+  }, [navigate]);
 
   return (
     <div className="w-screen min-h-screen">

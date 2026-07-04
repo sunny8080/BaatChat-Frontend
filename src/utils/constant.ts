@@ -199,3 +199,10 @@ export const AnalyticsEvents = {
 
 // todo add js docs
 export type AnalyticsEvent = (typeof AnalyticsEvents)[keyof typeof AnalyticsEvents];
+
+export const NotificationType = Object.freeze({
+  CHAT_MESSAGE: 'CHAT_MESSAGE',
+  FRIEND_REQUEST: 'FRIEND_REQUEST',
+  MISSED_CALL: 'MISSED_CALL',
+  OTHERS: 'OTHERS',
+});
