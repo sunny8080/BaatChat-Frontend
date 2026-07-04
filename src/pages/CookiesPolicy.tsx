@@ -167,7 +167,7 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
 
         <span className="legend-pill usage">
           <span className="legend-dot"></span>
-          <span>Analytics - coming soon</span>
+          <span>Analytics</span>
         </span>
       </div>
 
@@ -266,7 +266,7 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
             </div>
             <div className="toc-legend-item">
               <div className="toc-legend-dot" style={{ background: 'var(--gold-color)' }}></div>
-              <span>Analytics - coming soon</span>
+              <span>Analytics</span>
             </div>
           </div>
           <div className="bc-tos-toc-divider"></div>
@@ -485,7 +485,7 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
                       <span className="blu-note">Via Google</span>
                     </td>
                   </tr>
-                  <tr className="soon">
+                  <tr>
                     <td>
                       <span className="cn orng">_ga, _ga_*, _gid</span>
                     </td>
@@ -500,7 +500,7 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
                     </td>
                     <td>24h - 2yr</td>
                     <td>
-                      <span className="orng-note">Not active</span>
+                      <span className="orng-note">Yes</span>
                     </td>
                   </tr>
                 </tbody>
@@ -888,9 +888,7 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
             <div className="section-header">
               <div className="section-num gld">05</div>
               <div>
-                <div className="section-heading">
-                  Analytics Cookies <span className="bc-coming-soon-badge">Coming Soon</span>
-                </div>
+                <div className="section-heading">Analytics Cookies</div>
                 <div className="section-desc">
                   Google Analytics — not yet active on baatchat.online
                 </div>
@@ -908,14 +906,15 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
             <div className="bc-tos-warning-box">
               <Clock4 />
               <div className="warn-box-body">
-                <strong>Not active yet.</strong> Google Analytics will only be enabled after you
-                explicitly consent via the cookie banner. We will update this policy and send a
-                notification before it goes live. When enabled: IP anonymisation will be on, data
-                retention set to 14 months, and Google Signals will be disabled.
+                <strong>Google Analytics</strong> Google Analytics is activated only after you
+                explicitly consent via the cookie banner. If you do not provide consent, analytics
+                cookies will not be used. We have configured Google Analytics with IP anonymisation
+                enabled, a data retention period of 14 months, and Google Signals disabled to help
+                protect your privacy.
               </div>
             </div>
 
-            <div className="bc-cat-block gld" style={{ opacity: '0.7' }}>
+            <div className="bc-cat-block gld">
               <div className="cat-block-header">
                 <div className="cat-badge-icon">
                   <FileChartColumnIncreasing />
@@ -923,8 +922,7 @@ const CookiesPolicy = ({ setShowCookieBanner }: Props) => {
                 <div className="cat-block-info">
                   <div className="cat-block-name">
                     _ga &amp; _ga_[ID] &amp; _gid{' '}
-                    <span className="cat-status-badge">Analytics</span>{' '}
-                    <span className="cat-status-badge">Not Active</span>
+                    <span className="cat-status-badge">Analytics</span>
                   </div>
                   <div className="cat-block-desc">
                     <code>_ga</code> — identifies unique visitors with a random number (2 yr).

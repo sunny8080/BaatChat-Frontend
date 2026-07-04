@@ -193,7 +193,7 @@ const CookiesSettings = ({
                 <FileChartColumnIncreasing />
               </span>
               <span className="cookie-title">
-                Analytics Cookies <span className="cookie-badge orng">Coming soon</span>
+                Analytics Cookies <span className="cookie-badge orng">Optional</span>
               </span>
             </div>
 
