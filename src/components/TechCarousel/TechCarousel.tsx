@@ -57,14 +57,24 @@ const techStacks = [
     uses: 'API',
   },
   {
-    title: 'Passport.js ',
-    iconName: 'passport.svg',
-    uses: 'OAuth',
+    title: 'Google',
+    iconName: 'google.svg',
+    uses: 'OAuth 2.0',
   },
   {
     title: 'Zustand',
     iconName: 'zustand.svg',
     uses: 'State',
+  },
+  {
+    title: 'Mongoose',
+    iconName: 'mongoose.svg',
+    uses: 'Database',
+  },
+  {
+    title: 'Tanstack Query',
+    iconName: 'tanstack-query.svg',
+    uses: 'Caching',
   },
 ];
 

@@ -69,9 +69,9 @@ const techStacks = [
     animationDelay: '-10.4s',
   },
   {
-    title: 'Passport',
-    iconName: 'passport.svg',
-    uses: 'OAuth',
+    title: 'Google',
+    iconName: 'google.svg',
+    uses: 'OAuth 2.0',
     animationDelay: '-13s',
   },
   {
