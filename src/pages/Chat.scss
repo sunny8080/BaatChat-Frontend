@@ -4,6 +4,7 @@
   font-family: "Inter", sans-serif;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -56,6 +57,7 @@
   .bc-chat-panel-2 {
     flex: 1;
     height: 100vh;
+    height: 100dvh;
     // background: var(--night-color);
     border-right: 0.5px solid var(--border-color);
     display: flex;
