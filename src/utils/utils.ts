@@ -388,33 +388,32 @@ export const triggerAnalyticsEvent = (
   params?: Record<string, unknown>,
 ) => {
   if (typeof window.gtag !== 'function') return;
+  const cookiesPrefs = getCookiesPref();
+  if (!cookiesPrefs?.analytics) {
+    // consent not given
+    return;
+  }
   window.gtag('event', targetIdOrEventName, params);
 };
 
 // Add Google tag script (gtag.js) after analytics consent.
 export const enableAnalytics = () => {
-  const GOOGLE_ANALYTICS_MEASUREMENT_ID = 'G-JDQXR9J0VY';
-  const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-gtag';
-  if (window.gtag) return;
-
-  // Define these BEFORE loading the script
-  window.dataLayer = window.dataLayer || [];
-
-  window.gtag = (...args: any[]) => {
-    window.dataLayer.push(args);
-  };
-
-  window.gtag('js', new Date());
-
-  window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID);
-
-  const existing = document.getElementById(GOOGLE_ANALYTICS_SCRIPT_ID);
-  if (existing) return;
-
-  const script = document.createElement('script');
-  script.id = GOOGLE_ANALYTICS_SCRIPT_ID;
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_MEASUREMENT_ID}`;
-
-  document.head.appendChild(script);
+  // TODO - adding google analytics script is not working so adding it in index.html
+  // const GOOGLE_ANALYTICS_MEASUREMENT_ID = 'G-JDQXR9J0VY';
+  // const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-gtag';
+  // if (window.gtag) return;
+  // // Define these BEFORE loading the script
+  // window.dataLayer = window.dataLayer || [];
+  // window.gtag = (...args: any[]) => {
+  //   window.dataLayer.push(args);
+  // };
+  // window.gtag('js', new Date());
+  // window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID);
+  // const existing = document.getElementById(GOOGLE_ANALYTICS_SCRIPT_ID);
+  // if (existing) return;
+  // const script = document.createElement('script');
+  // script.id = GOOGLE_ANALYTICS_SCRIPT_ID;
+  // script.async = true;
+  // script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_MEASUREMENT_ID}`;
+  // document.head.appendChild(script);
 };
