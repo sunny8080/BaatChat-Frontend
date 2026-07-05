@@ -173,7 +173,7 @@ export type CookiesSetting = {
 
 // todo add js docs
 export type SetCookieOptions = {
-  maxAge?: number;
+  maxAge?: number; // in seconds
   expires?: Date;
   path?: string;
   domain?: string;

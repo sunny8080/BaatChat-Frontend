@@ -1,7 +1,7 @@
 import { Cookie, SlidersHorizontal } from 'lucide-react';
 import './CookieBanner.scss';
 import { useEffect, useState } from 'react';
-import type { CookiesSetting } from '../../utils/constant';
+import type { CookiesSetting, SetCookieOptions } from '../../utils/constant';
 import Modal from '../Modal/Modal';
 import CookiesSettings from '../CookiesSettings/CookiesSettings';
 import { enableAnalytics, setCookie } from '../../utils/utils';
@@ -25,7 +25,7 @@ const CookieBanner = ({ setShowCookieBanner }: Props) => {
     functional: boolean;
     analytics: boolean;
     isDismissed?: boolean;
-    options?: any;
+    options?: SetCookieOptions;
   }) => {
     const cookiesPrefs: CookiesSetting = {
       essential,
@@ -40,18 +40,39 @@ const CookieBanner = ({ setShowCookieBanner }: Props) => {
 
   const acceptAllCookies = () => {
     enableAnalytics();
-    setCookiePrefs({ essential: true, functional: true, analytics: true });
+    setCookiePrefs({
+      essential: true,
+      functional: true,
+      analytics: true,
+      options: {
+        maxAge: 90 * 24 * 60 * 60, // 90 days
+      },
+    });
   };
 
   const acceptEssentialOnlyCookies = () => {
-    setCookiePrefs({ essential: true, functional: false, analytics: false });
+    setCookiePrefs({
+      essential: true,
+      functional: false,
+      analytics: false,
+      options: {
+        maxAge: 90 * 24 * 60 * 60, // 90 days
+      },
+    });
   };
 
   const acceptCustomCookiesPref = (essential: boolean, functional: boolean, analytics: boolean) => {
     if (analytics) {
       enableAnalytics();
     }
-    setCookiePrefs({ essential, functional, analytics });
+    setCookiePrefs({
+      essential,
+      functional,
+      analytics,
+      options: {
+        maxAge: 90 * 24 * 60 * 60, // 90 days
+      },
+    });
   };
 
   const handleAnimationEnd = () => {
@@ -64,13 +85,15 @@ const CookieBanner = ({ setShowCookieBanner }: Props) => {
       if (isClosing) {
         return;
       }
-      // setCookiePrefs({
-      //   essential: true,
-      //   functional: false,
-      //   analytics: false,
-      //   isDismissed: true,
-      //   options: { maxAge: 12 * 60 * 60 },
-      // });
+      setCookiePrefs({
+        essential: true,
+        functional: false,
+        analytics: false,
+        isDismissed: true,
+        options: {
+          maxAge: 12 * 60 * 60, // 12 hours
+        },
+      });
     }, 15000);
     return () => clearTimeout(timeout);
   }, [isClosing]);

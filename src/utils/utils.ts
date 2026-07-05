@@ -281,7 +281,7 @@ export const setCookie = (name: string, value: string, options: SetCookieOptions
   let cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}`;
 
   if (maxAge !== undefined) {
-    cookie += `; max-age=${maxAge}`;
+    cookie += `; max-age=${maxAge}`; // in seconds
   }
   if (expires) {
     cookie += `; expires=${expires.toUTCString()}`;
