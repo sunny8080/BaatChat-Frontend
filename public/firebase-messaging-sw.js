@@ -10,7 +10,6 @@ const firebaseConfig = {
   storageBucket: 'baatchat-2ed8c.firebasestorage.app',
   messagingSenderId: '1092084891659',
   appId: '1:1092084891659:web:1c8403c41b3838ed95870e',
-  measurementId: 'G-JFN9ME3WB7',
 };
 
 // initialize firebase

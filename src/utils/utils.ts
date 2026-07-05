@@ -391,22 +391,27 @@ export const triggerAnalyticsEvent = (
   window.gtag('event', targetIdOrEventName, params);
 };
 
-// Add Google tag script (gtag.js) - Should be First Script in head
+// Add Google tag script (gtag.js) after analytics consent.
 export const enableAnalytics = () => {
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-JDQXR9J0VY';
-  document.head.appendChild(script);
+  const GOOGLE_ANALYTICS_MEASUREMENT_ID = 'G-JDQXR9J0VY';
+  const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-gtag';
 
-  script.onload = () => {
-    window.dataLayer = window.dataLayer || [];
+  window.dataLayer = window.dataLayer || [];
 
-    window.gtag = function (...args) {
+  window.gtag =
+    window.gtag ||
+    function (...args) {
       window.dataLayer.push(args);
     };
 
-    window.gtag('js', new Date());
+  if (document.getElementById(GOOGLE_ANALYTICS_SCRIPT_ID)) return;
 
-    window.gtag('config', 'G-JDQXR9J0VY');
-  };
+  const script = document.createElement('script');
+  script.id = GOOGLE_ANALYTICS_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+
+  window.gtag('js', new Date());
+  window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID);
 };
