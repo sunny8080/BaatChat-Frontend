@@ -16,9 +16,18 @@ const OpenSource = () => {
         <h2 className="bc-os-title">
           Open source <br /> & free forever
         </h2>
-        <p className="bc-os-sub">BaatChat is built in public. Star it, fork it, contribute. Self-host or use baatchat.online — your choice.</p>
+        <p className="bc-os-sub">
+          BaatChat is built in public. Star it, fork it, contribute. Self-host or use
+          baatchat.online — your choice.
+        </p>
         <div className="bc-os-ctas">
-          <a href="https://github.com/sunny8080/BaatChat" title="GitHub repo link" className="bc-btn bc-btn-primary">
+          <a
+            href="https://github.com/sunny8080/BaatChat"
+            title="GitHub repo link"
+            className="bc-btn bc-btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ⭐ Star on GitHub
           </a>
           <button className="bc-btn bc-btn-gold" onClick={() => navigate('/auth')}>
