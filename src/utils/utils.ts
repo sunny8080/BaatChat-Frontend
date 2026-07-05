@@ -396,22 +396,28 @@ export const enableAnalytics = () => {
   const GOOGLE_ANALYTICS_MEASUREMENT_ID = 'G-JDQXR9J0VY';
   const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-gtag';
 
-  window.dataLayer = window.dataLayer || [];
+  if (window.gtag) return; // Already loaded
 
-  window.gtag =
-    window.gtag ||
-    function (...args) {
-      window.dataLayer.push(args);
-    };
-
+  // Script already being loaded
   if (document.getElementById(GOOGLE_ANALYTICS_SCRIPT_ID)) return;
 
   const script = document.createElement('script');
   script.id = GOOGLE_ANALYTICS_SCRIPT_ID;
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
 
-  window.gtag('js', new Date());
-  window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID);
+  script.onload = () => {
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = function (...args: any[]) {
+      window.dataLayer.push(args);
+    };
+
+    window.gtag('js', new Date());
+    window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID, {
+      send_page_view: true,
+    });
+  };
+
+  document.head.appendChild(script);
 };
