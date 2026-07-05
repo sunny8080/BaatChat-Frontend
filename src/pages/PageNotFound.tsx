@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import noSignal from '../assets/others/noSignal.svg';
 import Footer from '../components/Footer/Footer';
 import SEOTags from '../components/SEOTags/SEOTags';
+import { useAuth } from '../context/AuthContext';
 
 const particleColors = [
   'rgba(124,58,237,.5)',
@@ -29,6 +30,7 @@ const genRandomParticleStyle = () => {
 const PageNotFound = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
 
   return (
     <div className="bc-PageNotFound w-full h-full min-h-screen">
@@ -112,7 +114,7 @@ const PageNotFound = () => {
         <div className="bc-pnf-suggestions">
           <div className="bc-pnf-sug-label">Maybe your were looking for</div>
 
-          <div className="bc-pnf-sug-item">
+          <a href="/" className="bc-pnf-sug-item">
             <div className="bc-pnf-sug-icon vlt">
               <House size={16} />
             </div>
@@ -123,46 +125,37 @@ const PageNotFound = () => {
             <div className="bc-pnf-sug-arrow">
               <MoveRight size={16} />
             </div>
-          </div>
+          </a>
 
-          <div className="bc-pnf-sug-item">
-            <div className="bc-pnf-sug-icon gld">
-              <UserRoundKey size={16} />
-            </div>
-            <div className="bc-pnf-sug-details">
-              <div className="bc-pnf-sug-name">Home</div>
-              <div className="bc-pnf-sug-path">{import.meta.env.VITE_FED_URL}/auth</div>
-            </div>
-            <div className="bc-pnf-sug-arrow">
-              <MoveRight size={16} />
-            </div>
-          </div>
+          {!user && (
+            <a href="/auth" className="bc-pnf-sug-item">
+              <div className="bc-pnf-sug-icon gld">
+                <UserRoundKey size={16} />
+              </div>
+              <div className="bc-pnf-sug-details">
+                <div className="bc-pnf-sug-name">Sign in / Sign up</div>
+                <div className="bc-pnf-sug-path">{import.meta.env.VITE_FED_URL}/auth</div>
+              </div>
+              <div className="bc-pnf-sug-arrow">
+                <MoveRight size={16} />
+              </div>
+            </a>
+          )}
 
-          <div className="bc-pnf-sug-item">
-            <div className="bc-pnf-sug-icon grn">
-              <LayoutDashboard size={16} />
-            </div>
-            <div className="bc-pnf-sug-details">
-              <div className="bc-pnf-sug-name">Home</div>
-              <div className="bc-pnf-sug-path">{import.meta.env.VITE_FED_URL}</div>
-            </div>
-            <div className="bc-pnf-sug-arrow">
-              <MoveRight size={16} />
-            </div>
-          </div>
-
-          <div className="bc-pnf-sug-item">
-            <div className="bc-pnf-sug-icon vlt">
-              <Settings size={16} />
-            </div>
-            <div className="bc-pnf-sug-details">
-              <div className="bc-pnf-sug-name">Home</div>
-              <div className="bc-pnf-sug-path">{import.meta.env.VITE_FED_URL}</div>
-            </div>
-            <div className="bc-pnf-sug-arrow">
-              <MoveRight size={16} />
-            </div>
-          </div>
+          {user && (
+            <a href="/chat" className="bc-pnf-sug-item">
+              <div className="bc-pnf-sug-icon grn">
+                <LayoutDashboard size={16} />
+              </div>
+              <div className="bc-pnf-sug-details">
+                <div className="bc-pnf-sug-name">Chat Dashboard</div>
+                <div className="bc-pnf-sug-path">{import.meta.env.VITE_FED_URL}/chat</div>
+              </div>
+              <div className="bc-pnf-sug-arrow">
+                <MoveRight size={16} />
+              </div>
+            </a>
+          )}
         </div>
 
         <div className="bc-pnf-cta">

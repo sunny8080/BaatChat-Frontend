@@ -196,6 +196,12 @@
     display: flex;
     gap: 10px;
     margin-top: 32px;
+
+    @media screen and (max-width: 768px) {
+      button {
+        font-size: 15px;
+      }
+    }
   }
 }
 

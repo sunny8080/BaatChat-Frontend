@@ -21,6 +21,10 @@
     color: var(--white-color);
     position: relative;
 
+    @media screen and (max-width: 768px) {
+      font-size: 15px;
+    }
+
     &:hover {
       border-color: rgba(124, 58, 237, 0.5);
       background: rgba(124, 58, 237, 0.08);

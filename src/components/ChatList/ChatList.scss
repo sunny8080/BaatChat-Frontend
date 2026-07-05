@@ -127,6 +127,10 @@
     color: var(--white-color);
     text-transform: capitalize;
 
+    @media screen and (max-width: 768px) {
+      font-size: 14px;
+    }
+
     &.tmpChat {
       font-style: italic;
     }

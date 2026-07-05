@@ -139,14 +139,7 @@ const ChatDetails = ({ setShowMobilePanel2 }: Props) => {
     }
   };
 
-  const handleMsgInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setMsgTxt(e.target.value);
-
-    if (Date.now() - lastTypingEmit > 2000) {
-      socket.emit(TYPING_EVENTS.START, { chatId: chatDetails?.id });
-      setLastTypingEmit(Date.now());
-    }
-
+  const updateMessageInputHeight = () => {
     const textArea = msgInputRef.current;
     if (!textArea) return;
 
@@ -154,6 +147,19 @@ const ChatDetails = ({ setShowMobilePanel2 }: Props) => {
     const maxHeight = 5 * 24; // 5 lines max
     textArea.style.height = `${Math.min(textArea.scrollHeight, maxHeight)}px`;
     textArea.style.overflowY = textArea.scrollHeight > maxHeight ? 'auto' : 'hidden';
+  };
+
+  useEffect(() => {
+    updateMessageInputHeight();
+  }, [msgTxt]);
+
+  const handleMsgInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setMsgTxt(e.target.value);
+
+    if (Date.now() - lastTypingEmit > 2000) {
+      socket.emit(TYPING_EVENTS.START, { chatId: chatDetails?.id });
+      setLastTypingEmit(Date.now());
+    }
   };
 
   const handleSendMessage = () => {

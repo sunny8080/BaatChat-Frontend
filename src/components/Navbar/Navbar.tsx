@@ -3,6 +3,7 @@ import bcLogo from '../../assets/logo/bc-logo.svg';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
+import BaatChatLogo from '../BaatChatLogo/BaatChatLogo';
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -12,14 +13,7 @@ function Navbar() {
     <div className="bc-Navbar flex justify-center">
       <div className="max-w-max-content w-full flex flex-row justify-between items-center">
         <div className="bc-nav-logo-container">
-          <a className="bc-nav-logo" href="/">
-            <div className="logo-icon">
-              <img src={bcLogo} alt="BaatChat" />
-            </div>
-            <span className="logo-txt">
-              Baat<span>Chat</span>
-            </span>
-          </a>
+          <BaatChatLogo />
         </div>
 
         <ul className="bc-nav-links">
@@ -62,14 +56,9 @@ function Navbar() {
           </div>
 
           <div className="bc-nav-logo-container">
-            <a className="bc-nav-logo" href="/">
-              <span className="logo-txt">
-                Baat<span>Chat</span>
-              </span>
-            </a>
+            <BaatChatLogo iconReq={false} />
           </div>
 
-          {/* TODO - check menu closes or not after clicking on menu */}
           <ul className="bc-mobile-nav-links">
             <li onClick={() => setIsMobileMenuOpen(false)}>
               <a href="/">Home</a>

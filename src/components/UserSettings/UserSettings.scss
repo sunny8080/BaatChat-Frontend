@@ -200,6 +200,10 @@
     letter-spacing: -0.4px;
     color: var(--white-color);
     padding-top: 8px;
+
+    @media screen and (max-width: 768px) {
+      font-size: 16px;
+    }
   }
   .bc-uss-content-sub {
     font-size: 12px;
@@ -307,6 +311,10 @@
         font-size: 13px;
         font-weight: 800;
         margin-bottom: 3px;
+
+        @media screen and (max-width: 768px) {
+          font-size: 14px;
+        }
       }
       p {
         font-size: 11px;

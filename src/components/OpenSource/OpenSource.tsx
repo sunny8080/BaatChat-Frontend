@@ -14,7 +14,7 @@ const OpenSource = () => {
       <div className="bc-os-content" ref={revealRef}>
         <div className="pwr-icon">⚡</div>
         <h2 className="bc-os-title">
-          Open source <br /> & free forever
+          Open Source <br /> & free forever
         </h2>
         <p className="bc-os-sub">
           BaatChat is built in public. Star it, fork it, contribute. Self-host or use
