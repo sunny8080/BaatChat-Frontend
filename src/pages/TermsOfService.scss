@@ -6,8 +6,17 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  max-width: 1260px;
   margin: 0 auto;
+
+  .bc-tos-main-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 1260px;
+    margin: 0 auto;
+  }
 
   .bc-tos-progress-bar {
     position: fixed;
