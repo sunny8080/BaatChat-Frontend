@@ -1,76 +1,105 @@
-# React + TypeScript + Vite
+# BaatChat Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BaatChat is a real-time chat application, This repo is supporting it's frontend UI view built with React, TypeScript, Vite, Socket.IO, and modern state/data tooling.
 
-Currently, two official plugins are available:
+The frontend includes a public landing experience, authentication pages, password recovery, policy pages, and a protected chat dashboard. Inside the chat workspace, users can manage conversations, discover users and friends, view profile/settings panels, open shared file and call sections, and receive browser notifications. The app communicates with the backend through REST APIs for account and chat data, Socket.IO for live updates, Firebase for notification support, and Google OAuth for social sign-in.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The project is organized around reusable components, route guards for public/private pages, typed API interfaces, Zustand stores for client-side chat state, and TanStack Query for server state. It is optimized for Vercel deployment while remaining easy to run locally with Vite.
 
-## React Compiler
+## GitHub Repositories
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Full-stack monorepo: https://github.com/sunny8080/BaatChat
+- Frontend: https://github.com/sunny8080/BaatChat-Frontend
+- Backend: https://github.com/sunny8080/BaatChat-Backend
+- API Postman documentation: https://documenter.getpostman.com/view/19721099/2sBY4Jv2K2
 
-Note: This will impact Vite dev & build performances.
+## Live URL:
 
-## Expanding the ESLint configuration
+Production app: https://baatchat.online/
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19 with TypeScript
+- Vite 8
+- React Router
+- TanStack Query
+- Zustand
+- Socket.IO client
+- Axios
+- Tailwind CSS 4 and Sass
+- React Hook Form with Zod validation
+- Firebase and Google OAuth
+- Vercel deployment
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clone the repository and move into the frontend app:
+
+```bash
+git clone <repository-url>
+cd BaatChat/frontend
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Install dependencies:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
-# BaatChat-Frontend
+
+Create a `.env` file from the sample env (.env.sample) file in the `backend` directory and configure the required values as mentioned in .env.sample.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The app runs on the Vite dev server, usually at `http://localhost:5173/`.
+
+## Project Structure
+
+```text
+frontend/
+├── public/              # Static assets and PWA metadata served as-is
+├── src/
+│   ├── assets/          # Images, logos, social icons, and tech icons
+│   ├── components/      # Reusable UI and feature components
+│   ├── context/         # React context providers
+│   ├── data/            # Static app data
+│   ├── firebase/        # Firebase configuration and helpers
+│   ├── hooks/           # Custom React hooks
+│   ├── interfaces/      # TypeScript interfaces
+│   ├── pages/           # Route-level page components
+│   ├── services/        # API and external service calls
+│   ├── socket/          # Socket client setup
+│   ├── tanstack/        # TanStack Query setup
+│   ├── types/           # Shared TypeScript types
+│   ├── utils/           # Shared utility functions
+│   ├── zustand/         # Zustand stores
+│   ├── App.tsx          # App shell
+│   ├── AppRoutes.tsx    # Route definitions
+│   └── main.tsx         # React entry point
+├── index.html           # Vite HTML entry
+├── package.json         # Dependencies and npm scripts
+├── tsconfig*.json       # TypeScript configuration
+└── vite.config.ts       # Vite configuration
+```
+
+## Available Scripts
+
+- `npm run dev` - start the local development server.
+- `npm run build` - type-check and build the production app.
+- `npm run lint` - run ESLint.
+- `npm run preview` - preview the production build locally.
+
+## Future Scope
+
+- Audio calls
+- Video calls
+- Dedicated files section
+- Reply to a message
+- Message reactions
+
+## Last Updated
+
+July 6, 2026
