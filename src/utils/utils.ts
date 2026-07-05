@@ -393,25 +393,25 @@ export const triggerAnalyticsEvent = (
 
 // Add Google tag script (gtag.js) after analytics consent.
 export const enableAnalytics = () => {
-  const GOOGLE_ANALYTICS_MEASUREMENT_ID = 'G-JDQXR9J0VY';
-  const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-gtag';
+  // const GOOGLE_ANALYTICS_MEASUREMENT_ID = 'G-JDQXR9J0VY';
+  // const GOOGLE_ANALYTICS_SCRIPT_ID = 'google-analytics-gtag';
 
-  window.dataLayer = window.dataLayer || [];
+  // window.dataLayer = window.dataLayer || [];
 
-  window.gtag =
-    window.gtag ||
-    function (...args) {
-      window.dataLayer.push(args);
-    };
+  // window.gtag =
+  //   window.gtag ||
+  //   function (...args) {
+  //     window.dataLayer.push(args);
+  //   };
 
-  if (document.getElementById(GOOGLE_ANALYTICS_SCRIPT_ID)) return;
+  // if (document.getElementById(GOOGLE_ANALYTICS_SCRIPT_ID)) return;
 
-  const script = document.createElement('script');
-  script.id = GOOGLE_ANALYTICS_SCRIPT_ID;
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
+  // const script = document.createElement('script');
+  // script.id = GOOGLE_ANALYTICS_SCRIPT_ID;
+  // script.async = true;
+  // script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_MEASUREMENT_ID}`;
+  // document.head.appendChild(script);
 
-  window.gtag('js', new Date());
-  window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID);
+  // window.gtag('js', new Date());
+  // window.gtag('config', GOOGLE_ANALYTICS_MEASUREMENT_ID);
 };
