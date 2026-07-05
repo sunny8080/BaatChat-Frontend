@@ -34,7 +34,9 @@ export const loginUser = async (data: any): Promise<ApiResponse> => {
       localStorage.setItem('accessToken', res.data?.data?.accessToken);
       localStorage.setItem('userId', res.data.data?.user?.id);
       if (functionalCookiesAllowed()) {
-        setCookie('loginType', res.data.data?.user?.loginType);
+        setCookie('loginType', res.data.data?.user?.loginType, {
+          maxAge: 90 * 24 * 60 * 60 * 1000, // 90 days
+        });
       }
     }
     response = res.data;
@@ -96,7 +98,9 @@ export const verifyEmail = async (data: any): Promise<ApiResponse> => {
       localStorage.setItem('accessToken', res.data?.data?.accessToken);
       localStorage.setItem('userId', res.data.data?.user?.id);
       if (functionalCookiesAllowed()) {
-        setCookie('loginType', res.data.data?.user?.loginType);
+        setCookie('loginType', res.data.data?.user?.loginType, {
+          maxAge: 90 * 24 * 60 * 60 * 1000, // 90 days
+        });
       }
     }
     response = res.data;
@@ -243,7 +247,9 @@ export const googleCallback = async (data: any): Promise<ApiResponse> => {
       localStorage.setItem('accessToken', res.data?.data?.accessToken);
       localStorage.setItem('userId', res.data.data?.user?.id);
       if (functionalCookiesAllowed()) {
-        setCookie('loginType', res.data.data?.user?.loginType);
+        setCookie('loginType', res.data.data?.user?.loginType, {
+          maxAge: 90 * 24 * 60 * 60 * 1000, // 90 days
+        });
       }
     }
     response = res.data;
@@ -275,7 +281,9 @@ export const completeSocialSignup = async (data: any): Promise<ApiResponse> => {
       localStorage.setItem('accessToken', res.data?.data?.accessToken);
       localStorage.setItem('userId', res.data.data?.user?.id);
       if (functionalCookiesAllowed()) {
-        setCookie('loginType', res.data.data?.user?.loginType);
+        setCookie('loginType', res.data.data?.user?.loginType, {
+          maxAge: 90 * 24 * 60 * 60 * 1000, // 90 days
+        });
       }
     }
     response = res.data;
