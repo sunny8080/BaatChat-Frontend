@@ -5,4 +5,5 @@ export default interface ApiResponse {
   success: boolean;
   errors?: any[];
   stack?: any[];
+  errorCode?: string;
 }

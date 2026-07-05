@@ -38,7 +38,7 @@ apiClient.interceptors.response.use(
     if (
       error.response?.data?.statusCode === 401 &&
       !originalRequest._retry &&
-      error.response?.data?.message === 'Invalid access token'
+      error.response?.data?.errorCode === 'invalid.access.token'
     ) {
       originalRequest._retry = true;
 
