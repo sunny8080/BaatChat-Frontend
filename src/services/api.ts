@@ -114,7 +114,9 @@ export const CHAT_ROUTES = {
   DELETE_DELETE_CHAT: '/chats/delete-chat',
 };
 
-// todo add js docs
+/**
+ * Backend message endpoint paths used by message upload and delivery requests.
+ */
 export const MESSAGE_ROUTES = {
   POST_SEND_FILE: '/messages/send-file',
 };

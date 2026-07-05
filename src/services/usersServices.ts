@@ -144,7 +144,12 @@ export const fetchFriends = async (): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Updates the authenticated user's editable profile details.
+ *
+ * @param data - Profile fields to update.
+ * @returns Backend API response with the updated user details.
+ */
 export const updateUserDetails = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {
@@ -157,7 +162,12 @@ export const updateUserDetails = async (data: any): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Registers a browser Firebase installation ID for push notifications.
+ *
+ * @param data - Notification registration payload containing the device FID.
+ * @returns Backend API response for the registration request.
+ */
 export const registerNotification = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {
@@ -170,7 +180,12 @@ export const registerNotification = async (data: any): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Removes a browser Firebase installation ID from the current user.
+ *
+ * @param data - Notification removal payload containing the device FID.
+ * @returns Backend API response for the unregister request.
+ */
 export const unRegisterNotification = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {

@@ -518,7 +518,9 @@ const ChatDetails = ({ setShowMobilePanel2 }: Props) => {
     setCaption('');
   };
 
-  // todo add js docs
+  /**
+   * Uploads the selected attachment, creates an optimistic message, and syncs the final response.
+   */
   const handleSendFile = async () => {
     if (!chatDetails?.id || !selectedFile || !previewUrl) return;
 

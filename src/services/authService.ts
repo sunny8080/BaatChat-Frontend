@@ -233,7 +233,12 @@ export const getAccessToken = async (): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Sends Google OAuth callback data to the backend and stores login state for existing users.
+ *
+ * @param data - Google authorization code or one-tap credential payload.
+ * @returns Backend API response for Google sign-in or social signup bootstrap.
+ */
 export const googleCallback = async (data: any): Promise<ApiResponse> => {
   let response = null;
   let toastLoading = undefined;
@@ -261,7 +266,12 @@ export const googleCallback = async (data: any): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Completes social signup after Google authentication.
+ *
+ * @param data - Final signup details such as username, phone, and email.
+ * @returns Backend API response containing authenticated user data and tokens.
+ */
 export const completeSocialSignup = async (data: any): Promise<ApiResponse> => {
   let response = null;
 

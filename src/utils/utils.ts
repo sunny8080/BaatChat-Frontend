@@ -210,7 +210,12 @@ export const countOnlineMembers = (members: UserInterface[] = []) => {
   return members.reduce((curOnline, mem) => curOnline + (mem.isOnline ? 1 : 0), 0);
 };
 
-// todo add js docs
+/**
+ * Fetches a remote asset and converts it into a temporary browser object URL.
+ *
+ * @param cloudUrl - Remote asset URL to fetch.
+ * @returns Blob object URL for local preview/download use, or an empty string on failure.
+ */
 export const generateLocalUrl = async (cloudUrl: string): Promise<string> => {
   try {
     if (!cloudUrl) return '';
@@ -224,7 +229,12 @@ export const generateLocalUrl = async (cloudUrl: string): Promise<string> => {
   return '';
 };
 
-// todo add js docs
+/**
+ * Formats a byte count into a compact human-readable file size.
+ *
+ * @param bytes - File size in bytes.
+ * @returns Formatted size string, or an empty string when no size is available.
+ */
 export const formatFileSize = (bytes: number | undefined) => {
   if (!bytes) return '';
   if (bytes < 1024) {
@@ -253,7 +263,12 @@ export const formatPlayTime = (duration: number | undefined) => {
       .padStart(2, '0')}`;
 };
 
-// todo add js docs
+/**
+ * Downloads a remote file through a generated browser object URL.
+ *
+ * @param url - Remote file URL.
+ * @param fileName - File name to use for the downloaded file.
+ */
 export const downloadFile = async (url: string | undefined, fileName: string | undefined) => {
   if (!url || !fileName) return;
 
@@ -269,12 +284,23 @@ export const downloadFile = async (url: string | undefined, fileName: string | u
   a.remove();
 };
 
-// todo add js docs
+/**
+ * Checks whether a message is still inside the delete-for-everyone time window.
+ *
+ * @param createdAt - Message creation timestamp.
+ * @returns True when the message can still be deleted for everyone.
+ */
 export const canDeleteForEveryone = (createdAt: string) => {
   return Date.now() < new Date(createdAt).getTime() + DELETE_FOR_EVERYONE_WINDOW;
 };
 
-// todo add js docs
+/**
+ * Writes a cookie with optional expiration, scope, and same-site settings.
+ *
+ * @param name - Cookie name.
+ * @param value - Cookie value.
+ * @param options - Cookie attributes to append to the Set-Cookie string.
+ */
 export const setCookie = (name: string, value: string, options: SetCookieOptions = {}) => {
   const { maxAge, expires, path = '/', domain, secure, sameSite } = options;
 
@@ -302,19 +328,34 @@ export const setCookie = (name: string, value: string, options: SetCookieOptions
   document.cookie = cookie;
 };
 
-// todo add js docs
+/**
+ * Removes a cookie by expiring it immediately.
+ *
+ * @param name - Cookie name to remove.
+ * @param path - Cookie path used when deleting the cookie.
+ * @param domain - Optional cookie domain used when deleting the cookie.
+ */
 export const removeCookie = (name: string, path = '/', domain?: string) => {
   document.cookie = `${name}=; max-age=0; path=${path}` + (domain ? `; domain=${domain}` : '');
 };
 
-// todo add js docs
+/**
+ * Reads a cookie value by name.
+ *
+ * @param name - Cookie name to read.
+ * @returns Decoded cookie value, or null when the cookie is missing.
+ */
 export const getCookie = (name: string): string | null => {
   const prefix = `${encodeURIComponent(name)}=`;
   const cookie = document.cookie.split('; ').find((c) => c.startsWith(prefix));
   return cookie ? decodeURIComponent(cookie.substring(prefix.length)) : null;
 };
 
-// todo add js docs
+/**
+ * Reads and parses the user's stored cookie preference settings.
+ *
+ * @returns Parsed cookie preferences, or null when unavailable or invalid.
+ */
 export const getCookiesPref = (): CookiesSetting | null => {
   const cookiesPrefsStr = getCookie('cookiesPrefs');
   try {
@@ -326,13 +367,22 @@ export const getCookiesPref = (): CookiesSetting | null => {
   }
 };
 
-// todo add js docs
+/**
+ * Checks whether the user has allowed functional cookies.
+ *
+ * @returns True when functional cookies are enabled in stored preferences.
+ */
 export const functionalCookiesAllowed = (): boolean => {
   const cookiesPref = getCookiesPref();
   return cookiesPref ? cookiesPref.functional : false;
 };
 
-// todo add js docs
+/**
+ * Sends a custom analytics event through Google Analytics when gtag is available.
+ *
+ * @param targetIdOrEventName - Analytics event name or target ID.
+ * @param params - Optional event parameters.
+ */
 export const triggerAnalyticsEvent = (
   targetIdOrEventName: string,
   params?: Record<string, unknown>,

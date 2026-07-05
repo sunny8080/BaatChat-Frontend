@@ -88,10 +88,14 @@ export const ChatListFilterTypes = {
  */
 export type ChatListFilterType = (typeof ChatListFilterTypes)[keyof typeof ChatListFilterTypes];
 
-// todo add js docs
+/**
+ * Time window, in milliseconds, during which a sender can delete a message for everyone.
+ */
 export const DELETE_FOR_EVERYONE_WINDOW = 60 * 60 * 1000; // 1 hour window to delete message
 
-// todo add js docs
+/**
+ * MIME types accepted for chat file uploads.
+ */
 export const ALLOWED_MIME_TYPES = [
   // Images
   'image/jpeg',
@@ -135,7 +139,9 @@ export const ALLOWED_MIME_TYPES = [
   'application/x-7z-compressed',
 ];
 
-// todo add js docs
+/**
+ * MIME types that are always rejected for uploads, even when a file category is otherwise allowed.
+ */
 export const BLOCKED_MIME_TYPES = [
   'image/svg+xml',
 
@@ -162,7 +168,9 @@ export const BLOCKED_MIME_TYPES = [
   'application/vnd.apple.installer+xml', // pkg
 ];
 
-// todo add js docs
+/**
+ * Persisted cookie consent preferences for optional browser features.
+ */
 export type CookiesSetting = {
   essential: boolean;
   functional: boolean;
@@ -171,7 +179,9 @@ export type CookiesSetting = {
   providedAt: Date;
 };
 
-// todo add js docs
+/**
+ * Supported attributes for writing browser cookies.
+ */
 export type SetCookieOptions = {
   maxAge?: number; // in seconds
   expires?: Date;
@@ -181,7 +191,9 @@ export type SetCookieOptions = {
   sameSite?: 'Strict' | 'Lax' | 'None';
 };
 
-// todo add js docs
+/**
+ * Google Analytics event names emitted by the frontend.
+ */
 export const AnalyticsEvents = {
   sign_up: 'sign_up', // User successfully creates an account
   register: 'register', // User registered, nay or may not be signed up
@@ -197,7 +209,9 @@ export const AnalyticsEvents = {
   google_login_triggered: 'google_login_triggered',
 } as const;
 
-// todo add js docs
+/**
+ * Union type of supported analytics event names.
+ */
 export type AnalyticsEvent = (typeof AnalyticsEvents)[keyof typeof AnalyticsEvents];
 
 export const NotificationType = Object.freeze({

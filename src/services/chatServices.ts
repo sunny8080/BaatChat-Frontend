@@ -76,7 +76,12 @@ export const updateGroupDetails = async (data: any): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Uploads and sends a file, image, audio clip, or video message to a chat.
+ *
+ * @param data - Multipart form data containing the target chat/receiver and file payload.
+ * @returns Backend API response for the sent file message.
+ */
 export const sendFile = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {
@@ -89,7 +94,12 @@ export const sendFile = async (data: any): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Adds selected users as members of an existing group chat.
+ *
+ * @param data - Request body containing the group chat ID and member IDs.
+ * @returns Backend API response for the group membership update.
+ */
 export const addMembersInGroupChat = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {
@@ -102,7 +112,12 @@ export const addMembersInGroupChat = async (data: any): Promise<ApiResponse> => 
   return response;
 };
 
-// todo add js docs
+/**
+ * Removes the current user from a group chat.
+ *
+ * @param data - Request body containing the group chat ID.
+ * @returns Backend API response for the leave-group action.
+ */
 export const leaveGroupChat = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {
@@ -115,7 +130,12 @@ export const leaveGroupChat = async (data: any): Promise<ApiResponse> => {
   return response;
 };
 
-// todo add js docs
+/**
+ * Soft-deletes a chat for the current user.
+ *
+ * @param data - Request body containing the chat ID to delete locally for the user.
+ * @returns Backend API response for the delete-chat action.
+ */
 export const deleteChat = async (data: any): Promise<ApiResponse> => {
   let response = null;
   try {
