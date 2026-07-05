@@ -37,8 +37,20 @@ const Footer = ({ small = false }: { small?: boolean }) => {
                 <h5>Product</h5>
                 <a href="/#features">Features</a>
                 <a href="/#howItWorks">How it works</a>
-                <a href="https://github.com/sunny8080/BaatChat">Open Source Code</a>
-                <a href="#">Roadmap</a>
+                <a
+                  href="https://github.com/sunny8080/BaatChat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Source Code
+                </a>
+                <a
+                  href="https://github.com/sunny8080/BaatChat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Roadmap
+                </a>
                 {/* <a href="">API docs</a> */}
               </div>
               <div className="footer-col">
@@ -51,9 +63,19 @@ const Footer = ({ small = false }: { small?: boolean }) => {
               <div className="footer-col">
                 <h5>Connect</h5>
                 <a href="mailto:sk7522422@gmail.com">Email</a>
-                <a href="https://www.linkedin.com/in/sunny8080">LinkedIn</a>
-                <a href="https://github.com/sunny8080">GitHub</a>
-                <a href="https://x.com/sunny8080_">Twitter / X</a>
+                <a
+                  href="https://www.linkedin.com/in/sunny8080"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a href="https://github.com/sunny8080" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+                <a href="https://x.com/sunny8080" target="_blank" rel="noopener noreferrer">
+                  Twitter / X
+                </a>
               </div>
             </div>
           </div>
