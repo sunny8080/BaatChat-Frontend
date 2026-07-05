@@ -27,11 +27,11 @@ const ChatSidebarMobile = ({ activeTab, setActiveTab }: Props) => {
         <div className="bc-csm-nav-item-content">
           <MessageCircleMore />
           <p className="bc-csm-nav-label">Chats</p>
-        </div>
 
-        {!!newChatNotificationCount && (
-          <span className="bc-cs-nav-badge">{newChatNotificationCount}</span>
-        )}
+          {!!newChatNotificationCount && (
+            <span className="bc-cs-nav-badge">{newChatNotificationCount}</span>
+          )}
+        </div>
       </div>
 
       <div
