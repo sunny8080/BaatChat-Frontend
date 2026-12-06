@@ -124,3 +124,6 @@ frontend/
 - `npm run build` — type-check and build the production app
 - `npm run lint` — run ESLint
 - `npm run preview` — preview the production build locally
+- `npm run test` — run the Vitest test suite once
+- `npm run test:watch` — run Vitest in watch mode
+- `npm run test:coverage` — run Vitest and generate a coverage report
