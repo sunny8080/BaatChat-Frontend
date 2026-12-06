@@ -82,7 +82,11 @@ jobs:
     needs: [lint, unit-test]
 
     concurrency:
-      group: baatchat-frontend-${{ env.DEPLOY_ENVIRONMENT }}
+      group: baatchat-frontend-${{
+        github.event_name == 'workflow_dispatch' && inputs.environment ||
+        (github.event_name == 'push' && 'production') ||
+        'preview'
+        }}
       cancel-in-progress: false
 
     env:
