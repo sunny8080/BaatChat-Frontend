@@ -1,3 +1,5 @@
+# Checks frontend lint and unit tests, then deploys to Vercel.
+# Pushes to main deploy to production; pull requests deploy previews; manual runs let you choose.
 name: Deploy Frontend to Vercel
 
 on:
@@ -24,6 +26,7 @@ env:
         || 'preview' }}
 
 jobs:
+  # Run static checks and tests before allowing the deployment job to proceed.
   lint:
     name: Lint check
     runs-on: ubuntu-latest
