@@ -1,21 +1,18 @@
 # BaatChat Frontend
 
-BaatChat is a real-time chat application, This repo is supporting it's frontend UI view built with React, TypeScript, Vite, Socket.IO, and modern state/data tooling.
+BaatChat is a full-stack real-time chat application with a React frontend and Node.js backend. It supports personal and group messaging, authentication, online presence, notifications, and profile and chat management. The frontend provides the interactive chat experience, while the backend exposes REST APIs and Socket.IO events for live messages, typing, presence, unread counts, and message status. MongoDB stores users, chats, memberships, and messages.
 
 The frontend includes a public landing experience, authentication pages, password recovery, policy pages, and a protected chat dashboard. Inside the chat workspace, users can manage conversations, discover users and friends, view profile/settings panels, open shared file and call sections, and receive browser notifications. The app communicates with the backend through REST APIs for account and chat data, Socket.IO for live updates, Firebase for notification support, and Google OAuth for social sign-in.
 
 The project is organized around reusable components, route guards for public/private pages, typed API interfaces, Zustand stores for client-side chat state, and TanStack Query for server state. It is optimized for Vercel deployment while remaining easy to run locally with Vite.
 
-## GitHub Repositories
+## Project links
 
-- Full-stack monorepo: https://github.com/sunny8080/BaatChat
-- Frontend: https://github.com/sunny8080/BaatChat-Frontend
-- Backend: https://github.com/sunny8080/BaatChat-Backend
-- API Postman documentation: https://documenter.getpostman.com/view/19721099/2sBY4Jv2K2
-
-## Live URL:
-
-Production app: https://baatchat.online/
+- Production app: https://baatchat.online/
+- Full-stack repository: https://github.com/sunny8080/BaatChat
+- Frontend repository: https://github.com/sunny8080/BaatChat-Frontend
+- Backend repository: https://github.com/sunny8080/BaatChat-Backend
+- API documentation: https://documenter.getpostman.com/view/19721099/2sBY4Jv2K2
 
 ## Tech Stack
 
@@ -33,14 +30,21 @@ Production app: https://baatchat.online/
 
 ## Getting Started
 
-Clone the repository and move into the frontend app:
+### 1. Clone the repository and move into the frontend app:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/sunny8080/BaatChat-frontend.git BaatChat-frontend
+cd BaatChat-frontend
+```
+
+If you are using the full-stack repository:
+
+```bash
+git clone --recurse-submodules https://github.com/sunny8080/BaatChat.git
 cd BaatChat/frontend
 ```
 
-Install dependencies:
+### 2. Install dependencies:
 
 ```bash
 npm install
@@ -48,13 +52,42 @@ npm install
 
 Create a `.env` file from the sample env (.env.example) file in the `frontend` directory and configure the required values as mentioned in .env.example.
 
-Start the development server:
+### 3. Start the development server:
 
 ```bash
 npm run dev
 ```
 
 The app runs on the Vite dev server, usually at `http://localhost:5173/`.
+
+## Run the frontend with Docker
+
+These commands run only the frontend. To start the full stack, use the root [README](../README.md).
+
+### Development with hot reload
+
+1. Create the frontend environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Set `VITE_BED_URL` and `VITE_BED_API_URL` to the backend URL reachable by your browser. For the root development compose setup, these are `http://localhost:5001` and `http://localhost:5001/api/v1`.
+3. Start the frontend from this directory:
+
+   ```bash
+   docker compose -f docker-compose.dev.yml up --build
+   ```
+
+Open `http://localhost:5173`. Stop with `Ctrl+C`; add `-d` to run in the background and use `docker compose -f docker-compose.dev.yml down` to stop it.
+
+### Production build
+
+Create `.env` from `.env.example` and set the `VITE_*` values for the production frontend, especially `VITE_BED_URL`, `VITE_BED_API_URL`, and `VITE_FED_URL`. These values are embedded in the frontend at image build time.
+
+```
+docker compose build
+```
 
 ## Project Structure
 
@@ -85,21 +118,9 @@ frontend/
 └── vite.config.ts       # Vite configuration
 ```
 
-## Available Scripts
+## Available scripts
 
-- `npm run dev` - start the local development server.
-- `npm run build` - type-check and build the production app.
-- `npm run lint` - run ESLint.
-- `npm run preview` - preview the production build locally.
-
-## Future Scope
-
-- Audio calls
-- Video calls
-- Dedicated files section
-- Reply to a message
-- Message reactions
-
-## Last Updated
-
-July 6, 2026
+- `npm run dev` — start the Vite development server
+- `npm run build` — type-check and build the production app
+- `npm run lint` — run ESLint
+- `npm run preview` — preview the production build locally
