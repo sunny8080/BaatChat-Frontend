@@ -50,6 +50,7 @@ function App() {
   }, [hash]);
 
   console.log('VITE_BED_URL', import.meta.env.VITE_BED_URL);
+  console.log('VITE_BED_API_URL', import.meta.env.VITE_BED_API_URL);
   console.log('VITE_GOOGLE_CLIENT_ID', import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
   return (
