@@ -1,0 +1,20 @@
+# This compose dockerfile will be used, when we want to run frontend separately
+services:
+  baatchat-frontend:
+    container_name: baatchat-frontend
+    build:
+      context: .
+      args:
+        VITE_BED_URL: ${VITE_BED_URL}
+        VITE_FED_URL: ${VITE_FED_URL}
+        VITE_BED_API_URL: ${VITE_BED_API_URL}
+        VITE_NODE_ENV: ${VITE_NODE_ENV}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID}
+        VITE_UPLOAD_FILE_SIZE: ${VITE_UPLOAD_FILE_SIZE}
+        VITE_VIDEO_UPLOAD_FILE_SIZE: ${VITE_VIDEO_UPLOAD_FILE_SIZE}
+        VITE_SITE_EMAIL: ${VITE_SITE_EMAIL}
+    ports:
+      - "5173:80"
+
+# for production
+# docker compose --env-file .env.production up --build -d

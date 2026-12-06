@@ -46,7 +46,7 @@ Install dependencies:
 npm install
 ```
 
-Create a `.env` file from the sample env (.env.sample) file in the `backend` directory and configure the required values as mentioned in .env.sample.
+Create a `.env` file from the sample env (.env.example) file in the `frontend` directory and configure the required values as mentioned in .env.example.
 
 Start the development server:
 

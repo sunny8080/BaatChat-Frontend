@@ -28,6 +28,7 @@ dist-ssr
 .env.production.local
 .env.local
 .env.*
+!.env.example
 ChatSkeleton.scss
 ChatSkeleton.tsx
 reports

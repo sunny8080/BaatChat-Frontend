@@ -1,0 +1,15 @@
+# This compose dockerfile will be used for development purpose, when we want to run frontend separately with hot reloading
+services:
+  baatchat-frontend:
+    container_name: baatchat-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+# Run for hot reloading with this compose
+# docker compose -f docker-compose.dev.yml up --build  -d
