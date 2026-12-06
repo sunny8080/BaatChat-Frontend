@@ -107,7 +107,7 @@ jobs:
           BRANCH="${GITHUB_REF_NAME}"
 
           if [[ "$BRANCH" != "main" && ! "$BRANCH" =~ ^release/.*$ ]]; then
-            echo "::error::Production deployment allowed only from main or release-*"
+            echo "::error::Production deployment allowed only from main or release/*"
             exit 1
           fi
 
