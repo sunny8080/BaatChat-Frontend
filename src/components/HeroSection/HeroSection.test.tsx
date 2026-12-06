@@ -34,7 +34,7 @@ describe('HeroSection', () => {
       'Chat. Call.No limits.Apna tarika.',
     );
     expect(
-      screen.getByText(/BaatChat is a real-time messaging and video calling 11/),
+      screen.getByText(/BaatChat is a real-time messaging and video calling platform/),
     ).toBeInTheDocument();
   });
 
