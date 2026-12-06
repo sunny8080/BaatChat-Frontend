@@ -30,3 +30,4 @@ dist-ssr
 .env.*
 ChatSkeleton.scss
 ChatSkeleton.tsx
+reports
