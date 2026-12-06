@@ -9,12 +9,6 @@ on:
       - main
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'Branch to deploy'
-        required: true
-        default: 'main'
-        type: string
-
       environment:
         description: 'Vercel deployment environment'
         required: true
