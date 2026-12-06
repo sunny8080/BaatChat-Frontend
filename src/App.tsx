@@ -48,7 +48,7 @@ function App() {
       });
     }
   }, [hash]);
-
+  console.log('111111111111111111111111111');
   return (
     <div className="w-screen min-h-screen">
       <AppRoutes setShowCookieBanner={setShowCookieBanner} />
