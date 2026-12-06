@@ -82,7 +82,7 @@ jobs:
     needs: [lint, unit-test]
 
     concurrency:
-      group: baatchat-frontend-${{ DEPLOY_ENVIRONMENT }}
+      group: baatchat-frontend-${{ env.DEPLOY_ENVIRONMENT }}
       cancel-in-progress: false
 
     env:
