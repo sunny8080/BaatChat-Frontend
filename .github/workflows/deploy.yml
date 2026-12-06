@@ -117,12 +117,6 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Create Environment File
-        env:
-          FRONTEND_ENV: ${{ secrets.FRONTEND_ENV }}
-        run: |
-          printf '%s' "$FRONTEND_ENV" > .env
-
       - name: Pull Vercel environment
         run: |
           vercel pull --yes \
